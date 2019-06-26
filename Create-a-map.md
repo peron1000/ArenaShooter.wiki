@@ -1,0 +1,510 @@
+# Create a map
+
+
+-> use the editor in game (easier with controller)
+
+
+-> create a xml
+
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE map SYSTEM "mapDTD.dtd" >
+```
+
+DTD : [DTD](https://github.com/peron1000/ArenaShooter/blob/master/project/data/mapXML/mapDTD.dtd)
+
+Spawn a weapon : [[Spawn a weapon|Spawn a weapon]]
+
+
+> Modify/add element : change values of atrribut on tag, add tag...
+
+### Example with MapXml : 
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map SYSTEM "mapDTD.dtd" >
+<map>
+	<information>
+		<item>
+			<gun name="minigun" weight="43"
+				pathSprite="data/weapons/Minigun_1.png" soundPickup="GunCock_02"
+				cooldown="0.015" uses="350" animPath="" warmupDuration="0.3"
+				soundWarmup="warmup_minigun_01" bangSound="Bang1"
+				noAmmoSound="no_ammo_01" bulletType="0" bulletSpeed="40" damage=".5"
+				cannonLength="1.9" recoil="0.2" thrust="1.5">
+
+				<vector use="handPosL" x="-.8" y="-.1" />
+				<vector use="handPosR" x="0" y="-.28" />
+				<vector use="extent" x="1" y="0.2" />
+			</gun>
+		</item>
+		<item>
+			<gun name="assault" weight="43"
+				pathSprite="data/weapons/Assaut_1.png" soundPickup="GunCock_01"
+				cooldown="0.09" uses="50" animPath="" warmupDuration="0"
+				soundWarmup="" bangSound="bang_tommy_gun_01"
+				noAmmoSound="no_ammo_01" bulletType="0" bulletSpeed="60" damage="2"
+				cannonLength="1" recoil="0.4" thrust="2.00">
+
+				<vector use="handPosL" x="-.32" y=".15" />
+				<vector use="handPosR" x=".25" y=".05" />
+				<vector use="extent" x="1" y="0.2" />
+			</gun>
+		</item>
+		<item>
+			<gun name="grenade_launcher" weight="50"
+				pathSprite="data/weapons/GLauncher1.png" soundPickup="GunCock_01"
+				cooldown="0.9" uses="10" animPath="" warmupDuration="0"
+				soundWarmup="" bangSound="grenade_launcher_01"
+				noAmmoSound="no_ammo_01" bulletType="2" bulletSpeed="25" damage="50"
+				cannonLength="1.38" recoil="1" thrust="2.00">
+
+				<vector use="handPosL" x="-.32" y=".2" />
+				<vector use="handPosR" x=".3" y=".1" />
+				<vector use="extent" x="1" y="0.2" />
+			</gun>
+		</item>
+		<item>
+			<gun name="ion" weight="50"
+				pathSprite="data/weapons/RayGun1_tr.png" soundPickup="GunCock_03"
+				cooldown="0.12" uses="100" animPath="" warmupDuration="0.8"
+				soundWarmup="IonCharge3" bangSound="BangIonGun"
+				noAmmoSound="no_ammo_01" bulletType="1" bulletSpeed="30" damage="1"
+				cannonLength="1.38" recoil="1" thrust="2.00">
+
+				<vector use="handPosL" x="-.32" y=".2" />
+				<vector use="handPosR" x=".3" y=".1" />
+				<vector use="extent" x="1" y="0.2" />
+			</gun>
+		</item>
+		<item>
+			<shotgun name="shotgun" weight="100"
+				pathSprite="data/weapons/shotgun1.png" soundPickup="GunCock_02"
+				cooldown="1.2" uses="8" animPath="" warmupDuration="0"
+				soundWarmup="" bangSound="bang_shotgun_01" noAmmoSound="no_ammo_01"
+				multiShot="25" dispersion="0.18" bulletType="0" bulletSpeed="45"
+				damage="2" cannonLength=".6" recoil="2" thrust="25.00">
+
+				<vector use="handPosL" x="-.65" y=".15" />
+				<vector use="handPosR" x=".067" y=".125" />
+				<vector use="extent" x="1" y="0.2" />
+			</shotgun>
+		</item>
+		<item>
+			<gun name="stargun" weight="43"
+				pathSprite="data/weapons/StunGun.png" soundPickup="mbggnea1"
+				cooldown="1" uses="10" animPath="" warmupDuration="0"
+				soundWarmup="" bangSound="ni"
+				noAmmoSound="he" bulletType="3" bulletSpeed="40" damage="2"
+				cannonLength="0.6" recoil="3.3" thrust="0.3">
+				<vector use="extent" x="1" y="0.2" />
+				<vector use="handPosL" x="-0.4" y="-.1" />
+				<vector use="handPosR" x="-0.6" y=".2" />
+			</gun>
+		</item>
+
+		<gravity  x="0" y="9.807" />
+		
+		<ambientLight r="0.78" g="0.78" b="0.63"/>
+
+		<fog distance="3000" r="0.929" g="0.906" b="0.753" />
+
+		<cameraPos x="0" y="-15" z="100" />
+
+		<killBounds minX="-200" minY="-100" maxX="200" maxY="20" />
+
+		<sky>
+			<vector x="0.659" y="0.835" z="0.996" use="bottom" />
+			<vector x="0.016" y="0.145" z="0.565" use="top" />
+		</sky>
+	</information>
+
+	<entities>
+		<directionalLight>
+			<vector use="color" x="1.3" y="1.3" z="1" />
+			<vector use="rotation" x="-0.25009602308273315" y="-0.46358492970466614" z="0.8419439196586609" w="-0.11692503839731216" />
+		</directionalLight>
+		<spawn playerSpawn="true" cooldown="2">
+			<vector x="-7" y="1" use="position" />
+			<itemRef item="minigun" proba="1" />
+			<itemRef item="assault" proba="1" />
+			<itemRef item="grenade_launcher" proba="1" />
+			<itemRef item="ion" proba="1" />
+			<itemRef item="shotgun" proba="1" />
+			<itemRef item="stargun" proba="1" />
+			<itemRef item="kata" proba="1" />
+			<entities>
+				<mesh src="data/meshes/item_pickup/weapon_pickup.obj">
+					<vector use="position" x="0" y="1" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" w="1" />
+					<vector use="scale" x=".5" y=".5" z=".5" />
+				</mesh>
+			</entities>
+		</spawn>
+
+		<spawn playerSpawn="true" cooldown="2">
+			<vector x="7" y="1" use="position" />
+			<itemRef item="minigun" proba="1" />
+			<itemRef item="assault" proba="1" />
+			<itemRef item="grenade_launcher" proba="1" />
+			<itemRef item="ion" proba="1" />
+			<itemRef item="shotgun" proba="1" />
+			<itemRef item="stargun" proba="1" />
+			<itemRef item="kata" proba="1" />
+			<entities>
+				<mesh src="data/meshes/item_pickup/weapon_pickup.obj">
+					<vector use="position" x="0" y="1" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" w="1" />
+					<vector use="scale" x=".5" y=".5" z=".5" />
+				</mesh>
+			</entities>
+		</spawn>
+
+		<spawn playerSpawn="true" cooldown="5">
+			<vector x="0" y="-10" use="position" />
+			<itemRef item="minigun" proba="1" />
+			<itemRef item="assault" proba="1" />
+			<itemRef item="grenade_launcher" proba="1" />
+			<itemRef item="ion" proba="1" />
+			<itemRef item="shotgun" proba="1" />
+			<itemRef item="stargun" proba="1" />
+			<itemRef item="kata" proba="1" />
+			<entities>
+				<mesh src="data/meshes/item_pickup/weapon_pickup_ceiling.obj">
+					<vector use="position" x="0" y="-1" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x=".75" y=".75" z=".75" />
+				</mesh>
+			</entities>
+		</spawn>
+	
+	
+	<kinematic animation="data/animations/MapXML/MapXmlPlatformMov.xml">
+			<vector x="-15" y="-0.25" use="position" />
+			<vector x="5.0" y="0.125" use="extent" />
+			<entities>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="0" y="-0.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+			</entities>
+		</kinematic>
+	<kinematic animation="data/animations/MapXML/MapXmlPlatformMov2.xml">
+			<vector x="-10.0" y="-5.0" use="position" />
+			<vector x="0.125" y="1.0" use="extent" />
+			<entities>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="0.0" y="0.0" z="0" />
+					<vector use="rotation" x="0.0" y="0" z="1.57" />
+					<vector use="scale" x="0.25" y="0.25" z="1" />
+				</mesh>
+			</entities>
+		</kinematic>
+	<kinematic animation="data/animations/MapXML/MapXmlPlatformMov3.xml">
+			<vector x="15.0" y="-20.0" use="position" />
+			<vector x="5.0" y="0.125" use="extent" />
+			<entities>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="0" y="-0.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+			</entities>
+		</kinematic>
+	
+	
+	
+		<static name="large_platform">
+			<vector x="0" y="2.25" use="position" />
+			<vector x="50" y="0.25" use="extent" />
+			<entities>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-45" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-35" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-25" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-15" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-5" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="5" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="15" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="25" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="35" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="45" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+			</entities>
+		</static>
+
+		<static>
+			<vector x="70" y="-1" use="position" />
+			<vector x="20" y="0.25" use="extent" />
+			<entities>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-15" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-5" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="5" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="15" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+			</entities>
+		</static>
+
+		<static>
+			<vector x="-70" y="-1" use="position" />
+			<vector x="20" y="0.25" use="extent" />
+			<entities>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-15" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="-5" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="5" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="15" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+			</entities>
+		</static>
+
+		<static rotation=".25">
+			<vector x="-5" y="-3" use="position" />
+			<vector x="5" y="0.25" use="extent" />
+			<entities>
+				<mesh src="data/meshes/catwalk/catwalk_10.obj">
+					<vector use="position" x="0" y="-.25" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+			</entities>
+		</static>
+
+		<rigid>
+			<vector x="-5" y="-3" use="position" />
+			<vector x=".5" y=".5" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+			</entities>
+		</rigid>
+
+		<rigid>
+			<vector x="-5" y="-10" use="position" />
+			<vector x="1" y=".5" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="2" y="1" z="1" />
+				</mesh>
+			</entities>
+		</rigid>
+
+		<rigid>
+			<vector x="-5" y="-15" use="position" />
+			<vector x=".5" y=".5" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="1" z="1" />
+				</mesh>
+			</entities>
+		</rigid>
+
+
+		<rigid name="pinned_crate_01" density=".5">
+			<vector x="7" y="-19" use="position" />
+			<vector x=".5" y="1" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="2" z="1" />
+				</mesh>
+			</entities>
+		</rigid>
+		<rigid name="pinned_crate_02" density=".5">
+			<vector x="7" y="-17" use="position" />
+			<vector x=".5" y="1" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="2" z="1" />
+				</mesh>
+			</entities>
+		</rigid>
+		<rigid name="pinned_crate_03" density=".5">
+			<vector x="7" y="-15" use="position" />
+			<vector x=".5" y="1" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="2" z="1" />
+				</mesh>
+			</entities>
+		</rigid>
+		<rigid name="pinned_crate_04" density=".5">
+			<vector x="7" y="-13" use="position" />
+			<vector x=".5" y="1" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="2" z="1" />
+				</mesh>
+			</entities>
+		</rigid>
+		<rigid name="pinned_crate_05" density=".5">
+			<vector x="7" y="-11" use="position" />
+			<vector x=".5" y="1" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="2" z="1" />
+				</mesh>
+			</entities>
+		</rigid>
+		<rigid name="pinned_crate_06" density=".5">
+			<vector x="7" y="-9" use="position" />
+			<vector x=".5" y="1" use="extent" />
+			<entities>
+				<mesh src="data/meshes/crate/crate_01.obj">
+					<vector use="position" x="0" y="0" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="1" y="2" z="1" />
+				</mesh>
+				<pointLight radius="10">
+					<vector use="color" x="1" y="1" z=".5" />
+					<vector use="position" x="0" y="2" z="0" />
+				</pointLight>
+			</entities>
+		</rigid>
+		<jointPin bodyA="large_platform" bodyB="pinned_crate_01">
+			<vector use="anchorA" x="7" y="-20" />
+			<vector use="anchorB" x="0" y="-1" />
+		</jointPin>
+		<jointPin bodyA="pinned_crate_01" bodyB="pinned_crate_02">
+			<vector use="anchorA" x="0" y="1" />
+			<vector use="anchorB" x="0" y="-1" />
+		</jointPin>
+		<jointPin bodyA="pinned_crate_02" bodyB="pinned_crate_03">
+			<vector use="anchorA" x="0" y="1" />
+			<vector use="anchorB" x="0" y="-1" />
+		</jointPin>
+		<jointPin bodyA="pinned_crate_03" bodyB="pinned_crate_04">
+			<vector use="anchorA" x="0" y="1" />
+			<vector use="anchorB" x="0" y="-1" />
+		</jointPin>
+		<jointPin bodyA="pinned_crate_04" bodyB="pinned_crate_05">
+			<vector use="anchorA" x="0" y="1" />
+			<vector use="anchorB" x="0" y="-1" />
+		</jointPin>
+		<jointPin bodyA="pinned_crate_05" bodyB="pinned_crate_06">
+			<vector use="anchorA" x="0" y="1" />
+			<vector use="anchorB" x="0" y="-1" />
+		</jointPin>
+
+		<mesh src="data/meshes/windmills/Windmill_01_Static.obj">
+			<vector use="position" x="215" y="290" z="-612" />
+			<vector use="rotation" x=".2" y="0" z="0" />
+			<vector use="scale" x="9.5" y="9.5" z="9.5" />
+			<entities>
+				<mesh src="data/meshes/windmills/Windmill_01_Blades.obj" animation="data/animations/MapXML/anim_windmill_blades_01.xml">
+					<vector use="position" x="-20" y="-143" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="9.5" y="9.5" z="9.5" />
+				</mesh>
+			</entities>
+		</mesh>
+
+		<mesh src="data/meshes/windmills/Windmill_01_Static.obj">
+			<vector use="position" x="-300" y="110" z="-1300" />
+			<vector use="rotation" x=".06" y="0" z="0" />
+			<vector use="scale" x="9.5" y="9.5" z="9.5" />
+			<entities>
+				<mesh src="data/meshes/windmills/Windmill_01_Blades.obj" animation="data/animations/MapXML/anim_windmill_blades_01.xml">
+					<vector use="position" x="-20" y="-143" z="0" />
+					<vector use="rotation" x="0" y="0" z="0" />
+					<vector use="scale" x="9.5" y="9.5" z="9.5" />
+				</mesh>
+			</entities>
+		</mesh>
+
+		<mesh src="data/meshes/landscape_field/Hill.obj">
+			<vector use="position" x="0" y="535" z="-220" />
+			<vector use="rotation" x="-0.2" y="0" z="0" w="1" />
+			<vector use="scale" x="3" y="3" z="3" />
+		</mesh>
+
+	</entities>
+</map>
+			
+```
