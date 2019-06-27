@@ -62,8 +62,6 @@ Example :
 ```
 😄 Congrulation you have create a gun for your map !!! ( a 'minigun' with a weight of 43, with the sprite : Minigun_1.png and you add a lot of sound for this new gun )
 
-( /!\ for the sound it is not the path just the name without the extention .ogg)
-
 Now you have ta add it to a spawner.
 
 ### 2. Add your gun to a spawn 
