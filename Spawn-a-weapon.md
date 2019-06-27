@@ -1,4 +1,12 @@
-## Spawn a weapon
+# Spawn a weapon
+
+## I. First choice
+>Use the map/gun editor. 
+
+
+***
+
+## II. Second choice
 >Open your map (xml)
 
 ### 1. Add your item to the xml (gun)
