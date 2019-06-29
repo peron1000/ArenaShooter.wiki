@@ -1,7 +1,7 @@
-## Welcome to the Super Blep wiki!
+# Welcome to the Super Blep wiki!
 
-###  table of contents
+[Installation and building instructions](https://github.com/peron1000/ArenaShooter/blob/master/INSTALL.md)
 
-[[Installation and building instructions|Installation and building instructions]]
+[Code architecture](https://github.com/peron1000/ArenaShooter/blob/master/DESIGN.md)
 
-[[Create content|Create content]]
+Check the sidebar for more wiki pages.
